@@ -1,0 +1,300 @@
+/* ========== 1. VARIABEL WARNA & RESET ========== */
+/* Warna disimpan di variabel supaya mudah diganti di satu tempat */
+:root {
+  --bg: #eef0ff;
+  --card: #ffffff;
+  --text: #1b1f3b;
+  --muted: #5b6085;
+  --accent: #ff5c8a;
+  --accent-2: #ffd84d;
+  --border: #d6daf5;
+}
+
+/* Warna untuk mode gelap: dipakai saat <body> punya class "dark" */
+body.dark {
+  --bg: #12142b;
+  --card: #1c1f40;
+  --text: #f1f2ff;
+  --muted: #a5aad6;
+  --border: #2d3163;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding tidak menambah lebar elemen */
+}
+
+html { scroll-behavior: smooth; } /* scroll halus saat klik menu */
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.3s, color 0.3s;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+h1, h2, h3, .logo {
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+/* ========== 2. NAVBAR ========== */
+.navbar {
+  position: sticky; /* menempel di atas saat di-scroll */
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 8%;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo { font-size: 1.3rem; font-weight: 800; }
+
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { color: var(--muted); font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+
+.nav-actions { display: flex; gap: 10px; }
+
+.icon-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.menu-btn { display: none; } /* tombol menu hanya muncul di HP */
+
+/* ========== 3. HERO ========== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 88vh;
+  padding: 40px 8%;
+}
+
+.hello { color: var(--muted); font-size: 1.1rem; }
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 5.5rem); /* ukuran menyesuaikan layar */
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.typing {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 500;
+  margin: 12px 0 18px;
+}
+
+#typed { color: var(--accent); }
+
+/* Kursor berkedip */
+.cursor { animation: blink 1s infinite; color: var(--accent); }
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-desc { max-width: 480px; color: var(--muted); }
+
+.hero-buttons { display: flex; gap: 14px; margin-top: 28px; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: 500;
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: transform 0.2s, background 0.2s;
+}
+.btn:hover { transform: translateY(-3px); }
+
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-outline { background: transparent; color: var(--accent); }
+.btn-outline:hover { background: var(--accent); color: #fff; }
+
+/* Foto profil dengan bentuk blob di belakangnya */
+.hero-photo { position: relative; width: 320px; height: 320px; flex-shrink: 0; }
+
+.photo-blob {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-2);
+  border-radius: 62% 38% 55% 45% / 48% 58% 42% 52%;
+  animation: morph 8s ease-in-out infinite;
+}
+
+@keyframes morph {
+  50% { border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%; }
+}
+
+.photo-circle {
+  position: absolute;
+  inset: 28px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+}
+
+/* Jika kamu pakai <img>, tambahkan ini: */
+.photo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+/* ========== 4. SECTION UMUM ========== */
+.section { padding: 80px 8%; }
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 32px;
+  display: inline-block;
+  /* garis kuning di bawah judul */
+  border-bottom: 6px solid var(--accent-2);
+}
+
+/* ========== 5. TENTANG ========== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.facts {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  display: grid;
+  gap: 8px;
+}
+.facts strong { font-size: 1.6rem; color: var(--accent); margin-right: 6px; }
+
+/* ========== 6. SKILL ========== */
+.skills { max-width: 640px; display: grid; gap: 20px; }
+
+.skill-info { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 6px; }
+
+.bar { height: 12px; background: var(--border); border-radius: 999px; overflow: hidden; }
+
+.bar-fill {
+  height: 100%;
+  width: 0;               /* awalnya 0, lalu diisi oleh JavaScript */
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 1.2s ease;
+}
+
+/* ========== 7. PROYEK ========== */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* otomatis menyesuaikan jumlah kolom */
+  gap: 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.card:hover { transform: translateY(-8px); box-shadow: 0 14px 30px rgba(255, 92, 138, 0.2); }
+
+.card-img {
+  height: 150px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+}
+.c1 { background: #ffd1de; }
+.c2 { background: #fff0a8; }
+.c3 { background: #c9d4ff; }
+
+.card h3 { margin-bottom: 6px; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+.card-link { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 500; }
+
+/* ========== 8. KONTAK ========== */
+.contact-intro { color: var(--muted); margin-bottom: 24px; }
+
+.contact-form { max-width: 560px; display: grid; gap: 14px; }
+
+.contact-form input,
+.contact-form textarea {
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+}
+.contact-form input:focus,
+.contact-form textarea:focus { outline: 2px solid var(--accent); }
+
+.contact-form .btn { justify-self: start; }
+.form-status { color: var(--accent); font-weight: 500; }
+.contact-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* ========== 9. FOOTER ========== */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 28px 8%;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.socials { display: flex; gap: 18px; }
+.socials a:hover { color: var(--accent); }
+
+/* ========== 10. RESPONSIF (untuk layar HP) ========== */
+@media (max-width: 800px) {
+  .menu-btn { display: block; }
+
+  /* Menu disembunyikan, muncul saat class "open" ditambahkan */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 8%;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li { padding: 10px 0; }
+
+  .hero { flex-direction: column-reverse; text-align: center; padding-top: 30px; }
+  .hero-buttons { justify-content: center; }
+  .hero-desc { margin: 0 auto; }
+  .hero-photo { width: 240px; height: 240px; }
+  .photo-circle { font-size: 3rem; }
+
+  .about-grid { grid-template-columns: 1fr; }
+}
